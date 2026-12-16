@@ -101,13 +101,13 @@ teardown() {
   [ "$status" -eq 0 ]
 }
 
-@test "happy path: scout-report fixture has correct from.eidolon (atlas)" {
+@test "happy path: scout-report fixture has correct from.eidolon (locke)" {
   if ! command -v jq &>/dev/null; then
     skip "jq not available"
   fi
   run jq -r '.from.eidolon' "${REPO_ROOT}/templates/inbound/scout-report.envelope.fixture.json"
   [ "$status" -eq 0 ]
-  [[ "$output" == "atlas" ]]
+  [[ "$output" == "locke" ]]
 }
 
 @test "happy path: scout-report fixture to.eidolon is vivi" {
@@ -125,7 +125,7 @@ teardown() {
   fi
   run jq -r '.performative' "${REPO_ROOT}/templates/inbound/scout-report.envelope.fixture.json"
   [ "$status" -eq 0 ]
-  # atlas-to-vivi allows: PROPOSE, INFORM, REFUSE
+  # locke-to-vivi allows: PROPOSE, INFORM, REFUSE
   [[ "$output" == "PROPOSE" || "$output" == "INFORM" || "$output" == "REFUSE" ]]
 }
 
@@ -134,7 +134,7 @@ teardown() {
   local trace_file="${TRACE_DIR}/${thread_id}.jsonl"
   local ts="2026-05-08T00:00:00Z"
   local event_line
-  event_line="{\"ts\":\"${ts}\",\"event\":\"verify_pass\",\"message_id\":\"${thread_id}\",\"thread_id\":\"${thread_id}\",\"from\":\"atlas@1.5.0\",\"to\":\"vivi@<version>\",\"performative\":\"PROPOSE\",\"integrity_method\":\"sha256\"}"
+  event_line="{\"ts\":\"${ts}\",\"event\":\"verify_pass\",\"message_id\":\"${thread_id}\",\"thread_id\":\"${thread_id}\",\"from\":\"locke@1.15.0\",\"to\":\"vivi@<version>\",\"performative\":\"PROPOSE\",\"integrity_method\":\"sha256\"}"
   printf '%s\n' "${event_line}" >> "${trace_file}"
   [ -f "${trace_file}" ]
   if command -v jq &>/dev/null; then
@@ -147,7 +147,7 @@ teardown() {
 # ── Sad path 1: INTEGRITY_MISMATCH — blocking, REFUSE ───────────────────────
 
 @test "sad path 1: mutated payload produces different sha256 than envelope value" {
-  setup_envelope_fixture "scout-report" "atlas" "1.5.0"
+  setup_envelope_fixture "scout-report" "locke" "1.15.0"
 
   # Mutate one byte
   printf 'X' >> "${PAYLOAD_PATH}"
@@ -171,7 +171,7 @@ teardown() {
   local ts="2026-05-08T00:00:00Z"
   local event_line
   # blocking posture: verify_fail event includes decision=refused
-  event_line="{\"ts\":\"${ts}\",\"event\":\"verify_fail\",\"message_id\":\"${thread_id}\",\"thread_id\":\"${thread_id}\",\"from\":\"atlas@1.5.0\",\"to\":\"vivi@<version>\",\"integrity_method\":\"sha256\",\"verify_failure_code\":\"INTEGRITY_MISMATCH\",\"decision\":\"refused\"}"
+  event_line="{\"ts\":\"${ts}\",\"event\":\"verify_fail\",\"message_id\":\"${thread_id}\",\"thread_id\":\"${thread_id}\",\"from\":\"locke@1.15.0\",\"to\":\"vivi@<version>\",\"integrity_method\":\"sha256\",\"verify_failure_code\":\"INTEGRITY_MISMATCH\",\"decision\":\"refused\"}"
   printf '%s\n' "${event_line}" >> "${trace_file}"
   [ -f "${trace_file}" ]
   if command -v jq &>/dev/null; then
@@ -205,7 +205,7 @@ teardown() {
   local from_eidolon
   from_eidolon="$(jq -r '.from.eidolon' "${ENVELOPE_PATH}")"
 
-  local allowed="atlas spectra vigil forge"
+  local allowed="locke spectra nashu ignis"
   local is_declared=false
   for a in $allowed; do
     [[ "$from_eidolon" == "$a" ]] && is_declared=true && break

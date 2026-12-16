@@ -8,7 +8,7 @@
 - **I — Implement**: USE → EXTEND → WRAP → CREATE; minimal targeted diffs.
 - **V — Verify (loop-native, the core)**: drive `eidolons sandbox loop` as the `--fix-hook` — run → read **localized feedback** (`EIDOLONS_SANDBOX_FEEDBACK`) → repair → re-run, **fresh context per attempt**, `--protect`-ing the anchoring tests, **pass^k** before accepting. See `skills/loop-native/SKILL.md`.
 - **Δ — Delta** (success): normalization suggestions — output only.
-- **R — Reflect** (failure): evidence-gated; 3 same-category failures → escalate to VIGIL (ECL `repair-failed-report`).
+- **R — Reflect** (failure): evidence-gated; 3 same-category failures → escalate to Nashu (ECL `repair-failed-report`).
 
 ## P0 (non-negotiable)
 - **Internal First** (USE → EXTEND → WRAP → CREATE); **test-anchored** (anchors from acceptance criteria, never the candidate impl); **boundary-respect** (no out-of-scope edits); **evidence-based** (no speculation).
@@ -29,4 +29,4 @@
 | `skills/verify-incoming/SKILL.md` | inbound ECL envelope verification (blocking) |
 | `skills/esl-hop/SKILL.md` | ESL implement hop — MAKER at `in_progress` (tonberry; opt-in) |
 
-Full spec: `SPEC.md`. ECL v2.0; EIIS 3.0. Capability class: `coder` (`default_for_class`). Refuses: greenfield, novel architecture. Upstream: ATLAS, SPECTRA · downstream: IDG · lateral: FORGE, VIGIL.
+Full spec: `SPEC.md`. ECL v2.0; EIIS 3.0. Capability class: `coder` (`default_for_class`). Refuses: greenfield, novel architecture. Upstream: Locke, SPECTRA · downstream: Orran · lateral: Ignis, Nashu.

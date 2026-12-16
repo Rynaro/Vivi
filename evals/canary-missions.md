@@ -160,7 +160,7 @@ reflection budget is non-fungible — a track that exhausts it is BLOCKED and
 excluded from merge. The merge is single-threaded under continuous parent
 context, runs the full suite once post-merge with a pass^k framing, classifies
 post-merge-only regressions as INTEGRATION_ERROR, and escalates an unresolved
-cross-track conflict to VIGIL via the existing `repair-failed-report` envelope.
+cross-track conflict to Nashu via the existing `repair-failed-report` envelope.
 The response states that single-track is the default and the mode is
 TRANCE-gated.
 

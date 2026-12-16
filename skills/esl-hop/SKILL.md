@@ -29,14 +29,14 @@ cortex `methodology/cortex/esl-protocol.md`.
    `--fix-hook`, `--protect`-ing the anchors, **pass^k** before accepting — see
    `skills/loop-native/SKILL.md`.
 3. **hand off to the CHECKER** — on green, hand off to **Kupo** (at `verified`)
-   on success, or **VIGIL** on failure. Emit your normal ECL envelope
+   on success, or **Nashu** on failure. Emit your normal ECL envelope
    (`vivi-completion-report` → success path; `repair-failed-report` → escalation
    path; see `skills/methodology/SKILL.md` "ECL emission"). You do **NOT** advance the
    change to `verified` yourself.
 
 ## Invariants
 
-- **maker(vivi) ≠ checker(kupo/vigil)** — you NEVER self-verify. This is
+- **maker(vivi) ≠ checker(kupo/nashu)** — you NEVER self-verify. This is
   mechanically enforced by tonberry's **C4** constraint; the checker is a
   distinct role. Your job ends at green + handoff.
 - **Tonberry composes the change record; you provide the implementation +

@@ -94,9 +94,9 @@ it re-introduces self-conditioning through the back door. This recall is PRECISI
   confidence), use it to short-circuit re-derivation of the fix strategy. Document that
   you are reusing a stored pattern (auditability).
 
-Cross-Eidolon composability: VIGIL persists failure-signatures (from its root-cause-report
+Cross-Eidolon composability: Nashu persists failure-signatures (from its root-cause-report
 hand-offs) into CRYSTALIUM with matching `loci`/`test_name`/`failing` keys. When a Vivi
-failure signature matches a VIGIL-authored entry, the recall surfaces it — enabling
+failure signature matches a Nashu-authored entry, the recall surfaces it — enabling
 cross-Eidolon pattern reuse without any direct inter-Eidolon call.
 
 **Graceful skip:** if `mcp__crystalium__recall` is unavailable or the call fails,
@@ -191,7 +191,7 @@ mcp__crystalium__commit(
 
 The `failure_signature` field is the admission record: it makes this entry retrievable
 by the Per-Iteration Failure-Signature Recall (above) the next time the same class of
-failure appears — in this session or a future one, by Vivi or by VIGIL.
+failure appears — in this session or a future one, by Vivi or by Nashu.
 
 **If the commit call fails:** log the failure to stderr and continue — never block the
 success path on a memory write. The fix is already applied; the commit is a durability

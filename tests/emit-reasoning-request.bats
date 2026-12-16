@@ -27,13 +27,13 @@ TEMPLATE="${REPO_ROOT}/templates/reasoning-request.envelope.json"
   [[ "$output" == "REQUEST" ]]
 }
 
-@test "to.eidolon is forge" {
+@test "to.eidolon is ignis" {
   if ! command -v jq &>/dev/null; then
     skip "jq not available"
   fi
   run jq -r '.to.eidolon' "${TEMPLATE}"
   [ "$status" -eq 0 ]
-  [[ "$output" == "forge" ]]
+  [[ "$output" == "ignis" ]]
 }
 
 @test "from.eidolon is vivi" {

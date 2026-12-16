@@ -37,15 +37,15 @@ teardown() {
   [[ "$output" == "vivi" ]]
 }
 
-@test "fixture to.eidolon is idg for completion-report" {
+@test "fixture to.eidolon is orran for completion-report" {
   if ! command -v jq &>/dev/null; then
     skip "jq not available"
   fi
-  # The template sets to=idg; the fixture helper uses to=vivi (inbound).
+  # The template sets to=orran; the fixture helper uses to=vivi (inbound).
   # For outbound, we check the template directly.
   run jq -r '.to.eidolon' "${REPO_ROOT}/templates/vivi-completion-report.envelope.json"
   [ "$status" -eq 0 ]
-  [[ "$output" == "idg" ]]
+  [[ "$output" == "orran" ]]
 }
 
 @test "template performative is PROPOSE" {

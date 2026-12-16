@@ -186,7 +186,7 @@ When a fix touches multiple interconnected parts:
 > transcript. The "different approach" below is selected from the *localized
 > feedback*, never by re-reading the prior attempt's narrative (which re-introduces
 > self-conditioning). The 3-same-category cap is the **authority**; the loop's
-> `--max-attempts` is the **ceiling** — whichever trips first escalates to VIGIL.
+> `--max-attempts` is the **ceiling** — whichever trips first escalates to Nashu.
 
 | Attempt | Condition | Action | Documentation Required |
 |---------|-----------|--------|-----------------------|
@@ -235,7 +235,7 @@ retry contract is scoped **per worktree**:
   single-threaded merge step's reflection — **NOT** pushed back into a track.
   Per-track budgets are not reopened by a merge-stage failure.
 - **Escalation on unresolved cross-track conflict** reuses the **existing**
-  `repair-failed-report.envelope.json` contract to VIGIL (see below) — no new
+  `repair-failed-report.envelope.json` contract to Nashu (see below) — no new
   ECL kind, no new schema. The closed 10-performative set is preserved (P0).
 
 ---
@@ -332,14 +332,14 @@ When escalating, provide this structured output:
 
 ## Escalation Envelope (ECL v2.0)
 
-When the 3-failure-same-category threshold fires, the ESCALATE step MUST emit a `repair-failed-report.envelope.json` next to the failure log. This is the contract Vivi uses to hand off to VIGIL (`vivi-to-vigil.yaml`).
+When the 3-failure-same-category threshold fires, the ESCALATE step MUST emit a `repair-failed-report.envelope.json` next to the failure log. This is the contract Vivi uses to hand off to Nashu (`vivi-to-nashu.yaml`).
 
 ### Required envelope fields
 
 | Field | Value |
 |---|---|
 | `from.eidolon` | `vivi` |
-| `to.eidolon` | `vigil` |
+| `to.eidolon` | `nashu` |
 | `performative` | `ESCALATE` |
 | `artifact.kind` | `repair-failed-report` |
 | `constraints.trust_level` | `high` |
@@ -357,7 +357,7 @@ Use the template at `templates/repair-failed-report.envelope.json`.
 
 ### Integrity
 
-`integrity.method=sha256` and `integrity.value` must equal `shasum -a 256` of the payload bytes at emit time. The receiving VIGIL session uses this to detect tampering or version drift before opening its own investigation.
+`integrity.method=sha256` and `integrity.value` must equal `shasum -a 256` of the payload bytes at emit time. The receiving Nashu session uses this to detect tampering or version drift before opening its own investigation.
 
 ### Skip when
 

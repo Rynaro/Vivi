@@ -45,13 +45,13 @@ TEMPLATE="${REPO_ROOT}/templates/repair-failed-report.envelope.json"
   [[ "$output" == "trigger: 3-failure-same-category" ]]
 }
 
-@test "to.eidolon is vigil" {
+@test "to.eidolon is nashu" {
   if ! command -v jq &>/dev/null; then
     skip "jq not available"
   fi
   run jq -r '.to.eidolon' "${TEMPLATE}"
   [ "$status" -eq 0 ]
-  [[ "$output" == "vigil" ]]
+  [[ "$output" == "nashu" ]]
 }
 
 @test "from.eidolon is vivi" {
