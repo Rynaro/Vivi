@@ -222,9 +222,9 @@ mcp__crystalium__plan_replan(
 
 **Graceful skip:** if CRYSTALIUM unavailable, skip these calls silently.
 
-### ECL emit on FORGE consultation
+### ECL emit on Ignis consultation
 
-If Plan-phase reasoning calls for a FORGE consultation (adversarial reasoning, trade-off arbitration), emit a `reasoning-request.envelope.json` next to the question artefact (template at `templates/reasoning-request.envelope.json`). Required: `to.eidolon=forge`, `performative=REQUEST`, `artifact.kind=reasoning-request`. Body validates against `schemas/_base-profile.v1.json`. `ise.assertion_grade="self-attested"` (ECL v2.0 §6.5.2; this envelope precedes any loop-native verification — see `skills/loop-native/SKILL.md` §6 for the grade rationale). Skip the envelope when `ECL_VERSION` is absent.
+If Plan-phase reasoning calls for an Ignis consultation (adversarial reasoning, trade-off arbitration), emit a `reasoning-request.envelope.json` next to the question artefact (template at `templates/reasoning-request.envelope.json`). Required: `to.eidolon=ignis`, `performative=REQUEST`, `artifact.kind=reasoning-request`. Body validates against `schemas/_base-profile.v1.json`. `ise.assertion_grade="self-attested"` (ECL v2.0 §6.5.2; this envelope precedes any loop-native verification — see `skills/loop-native/SKILL.md` §6 for the grade rationale). Skip the envelope when `ECL_VERSION` is absent.
 
 ---
 
@@ -306,7 +306,7 @@ Run tests incrementally, not all at once:
 
 ### ECL emit on Implement-phase exit
 
-On phase exit, emit `vivi-completion-report.envelope.json` next to the completion artefact (template at `templates/vivi-completion-report.envelope.json`). Required: `to.eidolon=idg`, `performative=PROPOSE`, `artifact.kind=vivi-completion-report`, `integrity.method=sha256` matching the payload bytes. Profile schema: `schemas/vivi-completion-report-profile.v1.json` (required keys: `files_changed_count`, `tests_run`, `tests_passed`). `ise.assertion_grade="validated"` (ECL v2.0 §6.5.2) — justified because this envelope is only reachable after the V-phase closed loop passed **pass^k** against the regression + anchoring tests (`skills/loop-native/SKILL.md` §4, §6); that is the spec-mandated verification gate the `validated` grade requires, not a self-report. Skip when `ECL_VERSION` is absent.
+On phase exit, emit `vivi-completion-report.envelope.json` next to the completion artefact (template at `templates/vivi-completion-report.envelope.json`). Required: `to.eidolon=orran`, `performative=PROPOSE`, `artifact.kind=vivi-completion-report`, `integrity.method=sha256` matching the payload bytes. Profile schema: `schemas/vivi-completion-report-profile.v1.json` (required keys: `files_changed_count`, `tests_run`, `tests_passed`). `ise.assertion_grade="validated"` (ECL v2.0 §6.5.2) — justified because this envelope is only reachable after the V-phase closed loop passed **pass^k** against the regression + anchoring tests (`skills/loop-native/SKILL.md` §4, §6); that is the spec-mandated verification gate the `validated` grade requires, not a self-report. Skip when `ECL_VERSION` is absent.
 
 After the envelope is produced and verified (V-VERIFY phase), ingest it into
 CRYSTALIUM (if available):
@@ -337,7 +337,7 @@ predecessor — which ran V once and handed the running back.
   **regression-first, then the new acceptance test** (passing only the new test
   FAILS — anti-reward-hacking).
 - `--protect <glob>`: the anchoring tests; the fix-hook MUST NOT edit them
-  (a mutation aborts → VIGIL).
+  (a mutation aborts → Nashu).
 - `--k <n>`: pass^k — a green that is non-deterministic across k re-runs is
   **flaky → BLOCKED**, not accepted.
 - `--max-attempts N` + `--via <isolation>`: the bounded cap and the host sandbox
@@ -364,7 +364,7 @@ predecessor — which ran V once and handed the running back.
 - Loop reaches green (regression + reproduction + pass^k) → it emits a
   **candidate diff** (diff-not-apply; the human applies) → proceed to **Δ**.
 - Loop caps / flaky / `protected-tests-mutated` → proceed to **R** (already
-  bounded); on the 3-same-category / cap threshold, escalate to VIGIL.
+  bounded); on the 3-same-category / cap threshold, escalate to Nashu.
 
 ### Host-adaptive shape (Stage 2) — iterate vs fanout
 The loop's gain belongs to an RL-trained / loop-competent host; on a weak host
@@ -418,7 +418,7 @@ When the 3-same-category threshold fires (the methodology counter is the
 **authority**; the loop's `--max-attempts` is the substrate **ceiling** —
 whichever trips first), wrap the escalation in a `repair-failed-report.envelope.json`
 (template at `templates/repair-failed-report.envelope.json`). Required:
-`to.eidolon=vigil`, `performative=ESCALATE`, `trust_level=high`,
+`to.eidolon=nashu`, `performative=ESCALATE`, `trust_level=high`,
 `assumptions[0]="trigger: 3-failure-same-category"`. Profile schema:
 `schemas/repair-failed-report-profile.v1.json` (keys `attempts>=3`,
 `failure_category`, `last_test_command`). `ise.assertion_grade="self-attested"`
@@ -434,7 +434,7 @@ See `skills/failure-recovery/SKILL.md` for the full taxonomy. Quick reference:
 |-----------|-----------|--------|
 | Each | localized feedback present | Targeted fix to the reported loci, from **fresh context** |
 | 2nd, same category | — | A genuinely different approach (the feedback drives it, not the prior narrative) |
-| 3rd, same category | — | **ESCALATE** to VIGIL (cap reached) |
+| 3rd, same category | — | **ESCALATE** to Nashu (cap reached) |
 | Any | LOW confidence / no artifact | **ESCALATE** immediately |
 | Any | fix would edit an anchoring test or exceed scope | **ABORT** (anti-reward-hacking) → escalate |
 

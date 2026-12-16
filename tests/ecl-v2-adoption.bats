@@ -222,10 +222,10 @@ REPO_ROOT="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." && pwd)"
 }
 
 @test "convergence: verify-incoming.md accepted-artifact table is preserved (Vivi-specific inbound edges)" {
-  grep -q '| `atlas` | PROPOSE, INFORM, REFUSE | `scout-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
+  grep -q '| `locke` | PROPOSE, INFORM, REFUSE | `scout-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
   grep -q '| `spectra` | PROPOSE, INFORM, REFUSE | `spec` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
-  grep -q '| `vigil` | PROPOSE, CRITIQUE, INFORM | `root-cause-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
-  grep -q '| `forge` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
+  grep -q '| `nashu` | PROPOSE, CRITIQUE, INFORM | `root-cause-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
+  grep -q '| `ignis` | PROPOSE, INFORM, CRITIQUE | `reasoning-report` |' "${REPO_ROOT}/skills/verify-incoming/SKILL.md"
 }
 
 @test "convergence: verify-incoming.md posture is still BLOCKING (unchanged by convergence)" {

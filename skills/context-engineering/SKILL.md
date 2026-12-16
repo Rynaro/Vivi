@@ -73,7 +73,7 @@ Step 4: Compress to summary
       Service — #execute, #validate [untested ⚠️]
       Component — renders list, detail views [tested]
   atlas-aci: mcp__atlas-aci__memex_read(query=<domain summary fragment>)
-    → pull any previously stored excerpt from the ATLAS-built memex for this repo.
+    → pull any previously stored excerpt from the Locke-built memex for this repo.
     → If a memex entry exists, use it to seed the repo map instead of re-scanning.
   If atlas-aci unavailable: skip memex lookup; build the map from scratch.
 ```
@@ -286,7 +286,7 @@ Before reading a full file, try these cheaper approaches:
 3. Read callers of the code (reveals actual usage patterns)
    atlas-aci: mcp__atlas-aci__graph_query(symbol=<name>, direction="callers")
 
-4. Retrieve stored excerpts from the ATLAS memex (fastest if available)
+4. Retrieve stored excerpts from the Locke memex (fastest if available)
    atlas-aci: mcp__atlas-aci__memex_read(query=<symbol or domain name>)
 ```
 
@@ -329,7 +329,7 @@ Before reading a full file, try these cheaper approaches:
 
 ## Verify Upstream Envelopes (ECL v2.0)
 
-When the Analyze phase ingests an artefact handed off by ATLAS (`scout-report`), SPECTRA (`spec`), VIGIL (`root-cause-report`), or FORGE (`reasoning-report`), check for a sibling `${P%.*}.envelope.json` next to the payload.
+When the Analyze phase ingests an artefact handed off by Locke (`scout-report`), SPECTRA (`spec`), Nashu (`root-cause-report`), or Ignis (`reasoning-report`), check for a sibling `${P%.*}.envelope.json` next to the payload.
 
 If present:
 

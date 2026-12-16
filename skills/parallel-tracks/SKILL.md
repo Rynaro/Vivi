@@ -121,9 +121,9 @@ the write boundary stays single-threaded even though the fan-out was parallel.
    set, verdict, envelope ref, retries-used/3), merge order, conflicts
    resolved, post-merge full-suite result (pass^k note), and BLOCKED-track
    disposition.
-5. **On unresolved cross-track conflict → escalate to VIGIL** via the **existing**
+5. **On unresolved cross-track conflict → escalate to Nashu** via the **existing**
    `repair-failed-report` envelope (`templates/repair-failed-report.envelope.json`,
-   `performative=ESCALATE`, `to.eidolon=vigil`). No new ECL kind, no new schema.
+   `performative=ESCALATE`, `to.eidolon=nashu`). No new ECL kind, no new schema.
 
 ---
 
